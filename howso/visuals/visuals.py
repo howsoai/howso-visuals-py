@@ -11,10 +11,6 @@ from plotly.subplots import make_subplots
 from scipy.sparse import csr_matrix
 from scipy.stats import gaussian_kde
 
-with warnings.catch_warnings():
-    warnings.simplefilter("ignore")
-    import umap
-
 from howso.engine import Trainee
 from howso.utilities import infer_feature_attributes
 
@@ -1004,6 +1000,9 @@ def plot_umap(
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
+        # umap imports numba and pynndescent, which are slow to load, so it is imported only when needed.
+        import umap  # noqa: PLC0415
+
         points = umap.UMAP(
             metric="precomputed",
             min_dist=min_dist,
