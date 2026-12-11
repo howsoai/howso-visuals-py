@@ -4,7 +4,7 @@ set -eux
 # Install dependencies
 install_deps() {
   python --version
-  pip install -r requirements-${1}-dev.txt --user --no-deps
+  python -m pip install -r pylock.toml
   pip install --no-deps -e .
 }
 
